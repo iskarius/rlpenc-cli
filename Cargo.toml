@@ -1,0 +1,17 @@
+[package]
+name = "rlpenc-cli"
+version = "0.1.0"
+edition = "2021"
+authors = ["Cole Bryant"]
+license = "MIT"
+description = "Encode byte strings and nested lists into RLP and print hex"
+
+[dependencies]
+
+[lib]
+name = "rlpenc"
+path = "src/lib.rs"
+
+[[bin]]
+name = "rlpenc"
+path = "src/main.rs"
