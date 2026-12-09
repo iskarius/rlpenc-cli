@@ -1,6 +1,6 @@
 //! Integration vectors taken from the RLP specification examples.
 
-use rlpenc::hex;
+use rlpenc::hex::{self, HexError};
 use rlpenc::rlp::{encode_bytes, encode_list, Item};
 
 fn show(bytes: &[u8]) -> String {
@@ -49,4 +49,14 @@ fn nested_lists_encode_depth_first() {
     let inner = Item::List(vec![Item::Bytes(vec![0x01]), Item::Bytes(vec![0x02])]);
     let outer = Item::List(vec![inner, Item::Bytes(vec![0x03])]);
     assert_eq!(show(&outer.encode()), "c4c2010203");
+}
+
+#[test]
+fn odd_hex_length_is_rejected() {
+    assert_eq!(hex::decode("0xabc"), Err(HexError::OddLength(3)));
+}
+
+#[test]
+fn non_hex_digits_are_rejected() {
+    assert_eq!(hex::decode("0xzz"), Err(HexError::BadDigit('z')));
 }
